@@ -1,0 +1,23 @@
+# Local
+.DS_Store
+*.local
+*.log*
+.tanstack
+.env
+
+# Dist
+node_modules
+dist/
+public/temp
+
+# Profile
+.rspack-profile-*/
+
+# IDE
+!.vscode/extensions.json
+.idea
+src/routeTree.gen.ts
+
+# Playwright
+/test-results/
+/playwright-report/

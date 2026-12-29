@@ -1,0 +1,72 @@
+export type Entity = 'products' | 'categories' | 'brands' | 'size_sets';
+export type Tab = Entity | 'overview' | 'orders';
+export type RecordData = {
+  id: number;
+  name?: string;
+  name_en?: string;
+  name_ar?: string;
+  name_ru?: string;
+  name_es?: string;
+  description_en?: string | null;
+  description_ar?: string | null;
+  description_es?: string | null;
+  description_ru?: string | null;
+  slug?: string;
+  sku?: string;
+  brand_id?: number;
+  category_id?: number;
+  price?: number;
+  old_price?: number | null;
+  stock_quantity?: number;
+  dispatch_days?: number;
+  image_index?: number;
+  image_url?: string | null;
+  sizes?: string[];
+  active?: boolean;
+};
+export type Order = {
+  id: number;
+  reference: string;
+  name: string;
+  email: string;
+  phone: string;
+  city: string;
+  address: string;
+  status: string;
+  total: number;
+  subtotal: number;
+  shipping: number;
+  created_at: string;
+  items: {
+    id: number;
+    name: string;
+    sku: string;
+    size: string;
+    quantity: number;
+    unit_price: number;
+  }[];
+};
+export type PageData<T> = {
+  data: T[];
+  current_page: number;
+  last_page: number;
+  total: number;
+};
+export type Lookups = {
+  categories: RecordData[];
+  brands: RecordData[];
+  size_sets: RecordData[];
+};
+export type Stats = {
+  products: number;
+  categories: number;
+  brands: number;
+  orders: number;
+  order_value: number;
+  customers: number;
+  low_stock: number;
+  statuses: Record<string, number>;
+  recent_orders: Order[];
+  daily_orders: { date: string; count: number }[];
+  low_stock_products: RecordData[];
+};

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 86" fill="#141414" role="img" aria-labelledby="title">
+  <title id="title">Kaza Shoes</title>
+  <g transform="translate(14 2) skewX(-13)" fill-rule="evenodd">
+    <path d="M0 0h18v22L38 0h23L34 27l21 28H32L18 34v21H0Z"/>
+    <path id="a" d="M49 55 73 0h24l15 55H92l-2-9H72l-4 9Zm28-21h11l-3-18Z"/>
+    <path d="M111 0h54v12l-32 29h31l-6 14h-50V43l31-29h-28Z"/>
+    <path d="M157 55 181 0h24l15 55h-20l-2-9h-18l-4 9Zm28-21h11l-3-18Z"/>
+    <path fill="#da152c" d="M211 0h18v14h-14Z"/>
+  </g>
+  <g transform="translate(47 66)" stroke="#141414" stroke-width="3.8" fill="none">
+    <path d="M15 2H5Q1 2 1 5.5T5 9h6q4 0 4 3.5T11 16H0M29 0v18m0-9h13M42 0v18M62 2h4q5 0 5 5v4q0 5-5 5h-4q-5 0-5-5V7q0-5 5-5ZM100 2H86v14h14M86 9h12M128 2h-10q-4 0-4 3.5T118 9h6q4 0 4 3.5t-4 3.5h-11"/>
+  </g>
+  <path fill="#da152c" d="m2 78 3-6h32l-3 6Zm182 0 3-6h34l1.5 6Z"/>
+</svg>

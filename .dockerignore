@@ -1,0 +1,9 @@
+node_modules
+.pnpm-store
+.env*
+.git
+dist
+legacy
+playwright-report
+test-results
+.idea
