@@ -1,3 +1,4 @@
+import { money } from '../services/money';
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import type { Order } from '../types';
@@ -57,21 +58,17 @@ export function OrderDetail({
               </small>
             </span>
             <strong>
-              {(i.quantity * i.unit_price).toFixed(2)} {t.currency}
+              {money(i.quantity * i.unit_price, order.currency, t)}
             </strong>
           </div>
         ))}
         <div className="order-line">
           <span>{t.shipping}</span>
-          <strong>
-            {order.shipping} {t.currency}
-          </strong>
+          <strong>{money(order.shipping, order.currency, t)}</strong>
         </div>
         <div className="order-line">
           <span>{t.total}</span>
-          <strong>
-            {order.total} {t.currency}
-          </strong>
+          <strong>{money(order.total, order.currency, t)}</strong>
         </div>
         <form
           onSubmit={async (e) => {

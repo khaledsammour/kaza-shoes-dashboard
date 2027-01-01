@@ -26,6 +26,7 @@ export function RecordEditor({
     dialog.current?.showModal();
   }, []);
   const [sizes, setSizes] = useState(record?.sizes?.join('\n') ?? '');
+  const review = record?.currency === 'SAR';
   const product = entity === 'products';
   const sizeSet = entity === 'size_sets';
   const textField = (key: string, label: string, required = true) => (
@@ -77,6 +78,7 @@ export function RecordEditor({
               'category_id',
             ])
               body[field] = Number(body[field]);
+            body.currency = 'JOD';
             body.old_price = body.old_price ? Number(body.old_price) : null;
             body.sizes = String(body.sizes)
               .split('\n')
@@ -96,6 +98,11 @@ export function RecordEditor({
           }
         }}
       >
+        {review && (
+          <p role="alert" className="error">
+            {t.reviewHint}
+          </p>
+        )}
         <div className="form-grid">
           {sizeSet ? (
             textField('name', t.name)
@@ -164,7 +171,7 @@ export function RecordEditor({
                   <input
                     name={key}
                     type="number"
-                    min={key === 'price' ? 0.01 : 0}
+                    min={key === 'price' ? 0.001 : 0}
                     max={
                       key === 'image_index'
                         ? 7
@@ -172,15 +179,17 @@ export function RecordEditor({
                           ? 365
                           : 9999999
                     }
-                    step={key.includes('price') ? '0.01' : '1'}
+                    step={key.includes('price') ? '0.001' : '1'}
                     required={key !== 'old_price'}
                     defaultValue={
-                      record?.[key] ??
-                      (key === 'dispatch_days'
-                        ? 2
-                        : key === 'old_price'
-                          ? ''
-                          : 0)
+                      review && key.includes('price')
+                        ? ''
+                        : (record?.[key] ??
+                          (key === 'dispatch_days'
+                            ? 2
+                            : key === 'old_price'
+                              ? ''
+                              : 0))
                     }
                   />
                 </label>

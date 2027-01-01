@@ -1,5 +1,5 @@
 export type Entity = 'products' | 'categories' | 'brands' | 'size_sets';
-export type Tab = Entity | 'overview' | 'orders';
+export type Tab = Entity | 'overview' | 'orders' | 'customers';
 export type RecordData = {
   id: number;
   name?: string;
@@ -15,6 +15,7 @@ export type RecordData = {
   sku?: string;
   brand_id?: number;
   category_id?: number;
+  currency?: string;
   price?: number;
   old_price?: number | null;
   stock_quantity?: number;
@@ -26,6 +27,7 @@ export type RecordData = {
 };
 export type Order = {
   id: number;
+  currency: string;
   reference: string;
   name: string;
   email: string;
@@ -63,6 +65,7 @@ export type Stats = {
   brands: number;
   orders: number;
   order_value: number;
+  prices_to_review: number;
   customers: number;
   low_stock: number;
   statuses: Record<string, number>;

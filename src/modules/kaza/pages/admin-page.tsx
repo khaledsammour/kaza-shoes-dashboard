@@ -1,7 +1,9 @@
+import { money } from '../services/money';
 import { clientEnv } from '../../../env/client';
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
+  Users,
   LayoutDashboard,
   Package,
   Layers,
@@ -34,6 +36,7 @@ import type {
 import { RecordEditor } from '../components/record-editor';
 import { Overview } from '../components/overview';
 import { OrderDetail } from '../components/order-detail';
+import { Customers } from '../components/customers';
 const navigation = [
   { key: 'overview', icon: LayoutDashboard },
   { key: 'products', icon: Package },
@@ -41,6 +44,7 @@ const navigation = [
   { key: 'brands', icon: Tag },
   { key: 'size_sets', icon: Ruler },
   { key: 'orders', icon: ShoppingBag },
+  { key: 'customers', icon: Users },
 ] as const;
 export function AdminPage() {
   const [language, setLanguage] = useState<Language>(() =>
@@ -84,7 +88,7 @@ export function AdminPage() {
       read<PageData<RecordData & Order>>(
         `/${tab}?page=${page}&q=${encodeURIComponent(search)}`,
       ),
-    enabled: !!session.data && tab !== 'overview',
+    enabled: !!session.data && tab !== 'overview' && tab !== 'customers',
   });
   const languagePicker = (
     <select
@@ -290,10 +294,12 @@ export function AdminPage() {
                   ? t.overviewHint
                   : tab === 'orders'
                     ? t.ordersHint
-                    : t.catalogHint}
+                    : tab === 'customers'
+                      ? t.customersHint
+                      : t.catalogHint}
               </p>
             </div>
-            {tab !== 'overview' && tab !== 'orders' && (
+            {tab !== 'overview' && tab !== 'orders' && tab !== 'customers' && (
               <button
                 className="primary"
                 disabled={!lookups.data}
@@ -314,7 +320,9 @@ export function AdminPage() {
               {error}
             </div>
           )}
-          {(tab === 'overview' ? stats.isError : catalog.isError) ? (
+          {tab === 'customers' ? (
+            <Customers t={t} />
+          ) : (tab === 'overview' ? stats.isError : catalog.isError) ? (
             <div className="empty">
               <p>{t.error}</p>
               <button className="secondary" onClick={() => void refresh()}>
@@ -399,9 +407,7 @@ export function AdminPage() {
                                   {t[row.status as keyof Text] || row.status}
                                 </span>
                               </td>
-                              <td>
-                                {row.total.toFixed(2)} {t.currency}
-                              </td>
+                              <td>{money(row.total, row.currency, t)}</td>
                             </>
                           ) : (
                             <>
@@ -436,7 +442,12 @@ export function AdminPage() {
                                 <>
                                   <td className="shoe-number">{row.sku}</td>
                                   <td>
-                                    {row.price?.toFixed(2)} {t.currency}
+                                    {money(row.price ?? 0, row.currency, t)}
+                                    {row.currency !== 'JOD' && (
+                                      <small className="badge warning">
+                                        {t.reviewPrice}
+                                      </small>
+                                    )}
                                   </td>
                                   <td>
                                     <span

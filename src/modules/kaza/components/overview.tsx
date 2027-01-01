@@ -1,3 +1,4 @@
+import { money } from '../services/money';
 import {
   Package,
   ShoppingBag,
@@ -19,7 +20,9 @@ export function Overview({
   const metrics = [
     {
       label: t.orderValue,
-      value: stats.order_value.toLocaleString(),
+      value: stats.order_value.toLocaleString('en-US', {
+        maximumFractionDigits: 3,
+      }),
       suffix: t.currency,
       icon: CircleDollarSign,
     },
@@ -30,6 +33,13 @@ export function Overview({
   const max = Math.max(1, ...stats.daily_orders.map((x) => x.count));
   return (
     <>
+      {stats.prices_to_review > 0 && (
+        <div className="error">
+          <button type="button" onClick={() => onTab('products')}>
+            {t.reviewHint} ({stats.prices_to_review})
+          </button>
+        </div>
+      )}
       <div className="metrics">
         {metrics.map((m) => (
           <article className="metric" key={m.label}>
@@ -141,9 +151,7 @@ export function Overview({
                       {t[o.status as keyof Text] || o.status}
                     </span>
                   </td>
-                  <td>
-                    {o.total.toLocaleString()} {t.currency}
-                  </td>
+                  <td>{money(o.total, o.currency, t)}</td>
                 </tr>
               ))}
             </tbody>
